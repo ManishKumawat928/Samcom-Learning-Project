@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Chat</title>
+</head>
+
+<body>
+    <h1>
+        Real Chat App
+    </h1>
+    <input type="text" id="message" placeholder="type message here...">
+    <button id="sendBtn">send</button>
+
+    <div id="messages">
+    </div>
+
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io()
+        const messageBtn = document.getElementById('message')
+        const sendBtn = document.getElementById('sendBtn')
+        const allmessages = document.getElementById("messages")
+
+        socket.on("message", (message) => {
+            const ul = document.createElement('ul')
+            ul.innerText = message
+            allmessages.appendChild(ul)
+        }
+        )
+
+        sendBtn.addEventListener('click', (e) => {
+            const message = messageBtn.value
+            // console.log(message)
+            socket.emit("user-message", message)
+        })
+
+    </script>
+
+</body>
+
+</html>
